@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const { shell, ipcRenderer, receiveCode } = window?.electron;
+const electron = window?.electron || {};
+const { shell, ipcRenderer, receiveCode } = electron;
 
 const serverUrl = "https://door.casdoor.com";
 const appName = "app-casnode";
@@ -17,6 +18,10 @@ function App() {
   const [user, setUser] = useState();
 
   useEffect(() => {
+    if (!ipcRenderer?.invoke) {
+      return;
+    }
+
     const getUserInfo = async () => {
       const userInfo = await ipcRenderer.invoke("getStore", "userInfo");
       setUser(userInfo);
@@ -25,9 +30,11 @@ function App() {
   }, []);
 
   async function startAuth() {
-    await shell.openExternal(signinUrl);
+    if (!shell?.openExternal || !receiveCode || !ipcRenderer?.invoke) {
+      return;
+    }
 
-    await receiveCode(async (event, code) => {
+    await receiveCode(async (code) => {
       const userInfo = await ipcRenderer.invoke(
         "getUserInfo",
         clientId,
@@ -38,11 +45,17 @@ function App() {
 
       setUser(userInfo);
     });
+
+    await shell.openExternal(signinUrl);
   }
 
   async function logout() {
-    await ipcRenderer.invoke("deleteStore", "userInfo");
-    await ipcRenderer.invoke("deleteStore", "casdoor_code");
+    if (!ipcRenderer?.invoke) {
+      setUser(undefined);
+      return;
+    }
+
+    await ipcRenderer.invoke("logout");
     setUser(undefined);
   }
 
