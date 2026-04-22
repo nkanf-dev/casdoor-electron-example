@@ -3591,9 +3591,10 @@ caniuse-lite@^1.0.0, caniuse-lite@^1.0.30001335, caniuse-lite@^1.0.30001359:
   resolved "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001364.tgz#1e118f0e933ed2b79f8d461796b8ce45398014a0"
   integrity sha512-9O0xzV3wVyX0SlegIQ6knz+okhBB5pE0PC40MNdwcipjwpxoUEHL24uJ+gG42cgklPjfO5ZjZPme9FTSN3QT2Q==
 
-"casdoor-nodejs-sdk@github:nkanf-dev/casdoor-nodejs-sdk#feat/device-quick-login":
-  version "1.7.0"
-  resolved "https://codeload.github.com/nkanf-dev/casdoor-nodejs-sdk/tar.gz/6a60f5c5f252e830d468d453b4453d659288945d"
+casdoor-nodejs-sdk@^1.7.0:
+  version "1.34.0"
+  resolved "https://registry.yarnpkg.com/casdoor-nodejs-sdk/-/casdoor-nodejs-sdk-1.34.0.tgz#2c150f37285183b758c55db94afcae706a51dcd5"
+  integrity sha512-OVYxaLvA18ZUK7L9y3AGJqLKRaV6b0GsaNs6gcMeR5oFdF18JeOuDl553ZI2sNdYxKWjxFXwKPlXEVxHInkreg==
   dependencies:
     axios "^1.8.4"
     form-data "^4.0.0"
