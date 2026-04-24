@@ -4,8 +4,48 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
   color: black;
+}
+
+.login {
+  width: min(92vw, 520px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-frame {
+  width: 100%;
+  height: min(78vh, 720px);
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+}
+
+.login-frame-toolbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+  border-bottom: 1px solid #e8e8e8;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-webview {
+  display: inline-flex;
+  width: 100%;
+  height: calc(100% - 45px);
+}
+
+.login-error {
+  margin-top: 12px;
+  color: #c62828;
+  font-size: 14px;
 }
 
 .index {
